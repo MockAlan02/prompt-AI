@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Biblioteca Maestra de Prompts: +100 Comandos de IA para Profesionales (2025)</title>
+    <meta name="description" content="Base de datos gratuita con más de 100 prompts optimizados para ChatGPT, Gemini y Claude. Herramientas para estudiantes, programadores y marketing.">
+    <meta name="keywords" content="prompts chatgpt, ingeniería de prompts, comandos inteligencia artificial, prompts para examen, seo, productividad">
+    <meta name="author" content="Master Prompts">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Biblioteca Maestra de Prompts AI">
+    <meta property="og:description" content="Ahorra tiempo con esta colección curada de prompts listos para copiar y pegar.">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --card-bg: #1e293b;
+                --text: #f1f5f9;
+                --text-light: #94a3b8;
+                --border: #334155;
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 80px; }
+
+        /* HEADER & SEO CONTENT */
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 { font-size: 2.8rem; margin-bottom: 1rem; background: linear-gradient(135deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; }
+        
+        .intro-text { 
+            text-align: left; 
+            background: var(--card-bg); 
+            padding: 2rem; 
+            border-radius: 16px; 
+            border: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        .intro-text h2 { margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.5rem; color: var(--primary); }
+        .intro-text p { margin-bottom: 1rem; color: var(--text-light); }
+
+        /* CONTROLS */
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+            position: sticky;
+            top: 20px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        input[type="text"], select {
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        input[type="text"] { flex-grow: 1; max-width: 500px; }
+        select { cursor: pointer; }
+
+        /* GRID SYSTEM */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border-color: var(--primary); }
+
+        .tag {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            width: fit-content;
+            letter-spacing: 0.5px;
+        }
+
+        /* Colores de Categorías */
+        .tag.estudio { background: #eff6ff; color: #1d4ed8; }
+        .tag.marketing { background: #fdf2f8; color: #be185d; }
+        .tag.dev { background: #f0fdf4; color: #15803d; }
+        .tag.asistente { background: #f3f4f6; color: #374151; }
+        .tag.seo { background: #fff7ed; color: #c2410c; }
+
+        .prompt-text {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 3.5rem;
+            white-space: pre-wrap;
+            flex-grow: 1;
+        }
+
+        .copy-btn {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-btn:hover { background: var(--primary-dark); }
+        .copy-btn.copied { background: var(--success); }
+
+        /* FOOTER & LEGAL */
+        footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .legal-links a { color: var(--primary); text-decoration: none; margin: 0 10px; cursor: pointer; }
+        .legal-links a:hover { text-decoration: underline; }
+
+        /* COOKIE BANNER */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+            box-shadow: 0 -4px 6px -1px rgba(0,0,0,0.1);
+        }
+        
+        .cookie-banner button {
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* MODAL (Para Política de Privacidad) */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 10% auto; 
+            padding: 2rem; 
+            border: 1px solid var(--border); 
+            width: 90%; 
+            max-width: 600px;
+            border-radius: 12px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; color: var(--text-light); }
+        .close:hover { color: var(--text); }
+        .modal-body h3 { margin-top: 1rem; }
+        .modal-body p { font-size: 0.9rem; margin-bottom: 0.8rem; color: var(--text-light); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Master Prompts AI</h1>
+        <p style="margin-bottom: 2rem; color: var(--text-light);">La herramienta definitiva para dominar la Inteligencia Artificial Generativa.</p>
+        
+        <article class="intro-text">
+            <h2>¿Por qué usar esta librería de Prompts?</h2>
+            <p>La <strong>ingeniería de prompts</strong> es la habilidad más demandada del 2025. Sin embargo, encontrar el comando exacto para tareas específicas de <em>programación, marketing o estudio</em> puede ser frustrante. </p>
+            <p>Hemos recopilado y probado más de 100 instrucciones precisas diseñadas para maximizar el rendimiento de modelos como <strong>ChatGPT-4o, Claude 3.5 Sonnet y Google Gemini</strong>. </p>
+            <h2>Cómo funciona</h2>
+            <p>Esta aplicación web gratuita te permite filtrar por categoría profesional. Simplemente busca tu necesidad (ej: "examen de cálculo", "seo local", "código python"), copia el prompt y pégalo en tu IA favorita. Actualizamos la lista mensualmente para adaptarnos a los nuevos algoritmos.</p>
+        </article>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar (ej: 'matemáticas', 'instagram', 'sql')...">
+            <select id="categoryFilter">
+                <option value="all">⚡ Todas las Categorías</option>
+                <option value="Estudio">📚 Estudio y Exámenes</option>
+                <option value="Marketing">🚀 Marketing y Ventas</option>
+                <option value="Dev">💻 Programación</option>
+                <option value="SEO">🌐 SEO y Web</option>
+                <option value="Asistente">🤖 Productividad</option>
+            </select>
+        </div>
+    </header>
+
+    <main id="promptGrid" class="grid">
+        </main>
+
+    <footer>
+        <p>&copy; 2025 Master Prompts. Todos los derechos reservados.</p>
+        <div class="legal-links">
+            <a onclick="openModal()">Política de Privacidad</a>
+            <a href="mailto:contacto@tudominio.com">Contacto</a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem;">Este sitio utiliza cookies para personalizar el contenido y los anuncios.</p>
+    </footer>
+
+    <div id="cookieConsent" class="cookie-banner" style="display: none;">
+        <p>🍪 Utilizamos cookies para mejorar tu experiencia y mostrar publicidad relevante. Al continuar, aceptas su uso.</p>
+        <button onclick="acceptCookies()">Aceptar</button>
+    </div>
+
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <h2>Política de Privacidad</h2>
+                <p><strong>Última actualización: Diciembre 2025</strong></p>
+                <p>En Master Prompts, valoramos su privacidad. Esta política explica cómo manejamos su información.</p>
+                
+                <h3>1. Recopilación de Datos</h3>
+                <p>No recopilamos datos personales identificables (PII) directamente. Sin embargo, utilizamos servicios de terceros como Google AdSense y Google Analytics que pueden utilizar cookies para recopilar datos de navegación anónimos.</p>
+
+                <h3>2. Publicidad (Google AdSense)</h3>
+                <p>Los proveedores de terceros, incluido Google, utilizan cookies para publicar anuncios basándose en las visitas anteriores de un usuario a su sitio web o a otros sitios web. El uso de cookies de publicidad permite a Google y a sus socios mostrar anuncios basados en las visitas realizadas a sus sitios o a otros sitios de Internet.</p>
+
+                <h3>3. Cookies</h3>
+                <p>Puede desactivar las cookies en la configuración de su navegador. Tenga en cuenta que algunas funcionalidades del sitio podrían verse afectadas.</p>
+
+                <h3>4. Contacto</h3>
+                <p>Si tiene dudas sobre esta política, contáctenos en el correo proporcionado en el pie de página.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA: Array completo (Incluye los mismos prompts de antes, simplificados aquí para el ejemplo, pero el código funciona con los 100)
+     const promptsData = [
+    // --- ESTUDIO Y ACADÉMICO (20 Prompts) ---
+    { text: "Actúa como un profesor de [Materia]. Explícame [Tema] como si tuviera 10 años, usando analogías del mundo real.", cat: "Estudio" },
+    { text: "Crea un plan de estudio de 4 semanas para aprender [Tema], dedicando 1 hora diaria. Incluye recursos teóricos y ejercicios prácticos.", cat: "Estudio" },
+    { text: "Genera 10 preguntas de opción múltiple difíciles sobre [Tema] para prepararme para mi examen final. Incluye las respuestas al final.", cat: "Estudio" },
+    { text: "Soy estudiante de [Carrera]. Dame 5 ideas de tesis innovadoras relacionadas con [Tema de Interés].", cat: "Estudio" },
+    { text: "Analiza mi ensayo y sugiéreme mejoras en la estructura argumentativa y el vocabulario académico: [Pegar Ensayo]", cat: "Estudio" },
+    { text: "Explícame la diferencia entre [Concepto A] y [Concepto B] usando una tabla comparativa.", cat: "Estudio" },
+    { text: "Ayúdame a resolver este problema matemático paso a paso, explicando la lógica detrás de cada movimiento: [Problema]", cat: "Estudio" },
+    { text: "Resume este texto largo en 5 puntos clave (Bullet points), priorizando los conceptos que suelen salir en exámenes.", cat: "Estudio" },
+    { text: "Convierte mis apuntes desordenados en un esquema jerárquico y limpio para estudiar mejor: [Pegar Apuntes]", cat: "Estudio" },
+    { text: "Actúa como mi oponente en un debate sobre [Tema]. Presenta contraargumentos sólidos a mi postura: [Tu Postura].", cat: "Estudio" },
+    { text: "Crea reglas mnemotécnicas divertidas para memorizar esta lista de términos: [Lista]", cat: "Estudio" },
+    { text: "Traduce este texto académico al inglés/español manteniendo el rigor técnico y la terminología adecuada.", cat: "Estudio" },
+    { text: "Extrae todas las fechas y eventos históricos de este texto y ordénalos cronológicamente.", cat: "Estudio" },
+    { text: "Identifica las falacias lógicas en el siguiente argumento: [Argumento].", cat: "Estudio" },
+    { text: "Escribe un glosario con definiciones concisas (max 20 palabras) para estos términos técnicos: [Lista].", cat: "Estudio" },
+    { text: "Simula ser un entrevistador para una beca universitaria y hazme 5 preguntas difíciles sobre mi motivación y trayectoria.", cat: "Estudio" },
+    { text: "Reescribe este párrafo informal para que tenga un tono académico, objetivo y formal.", cat: "Estudio" },
+    { text: "Crea un cuestionario de 'Verdadero o Falso' sobre [Tema] para repaso rápido antes del examen.", cat: "Estudio" },
+    { text: "Dame una lista de los 3 libros canónicos o papers más citados sobre [Tema] y resume su aportación principal.", cat: "Estudio" },
+    { text: "Genera 3 ejemplos prácticos de la vida cotidiana donde se aplique la Ley/Teoría de [Nombre].", cat: "Estudio" },
+
+    // --- MARKETING Y VENTAS (20 Prompts) ---
+    { text: "Actúa como un experto en Copywriting. Escribe 3 variantes de un asunto de correo electrónico para vender [Producto] con una tasa de apertura alta.", cat: "Marketing" },
+    { text: "Define el Buyer Persona ideal para un negocio de [Tipo de Negocio]. Incluye datos demográficos, dolores, objeciones y deseos.", cat: "Marketing" },
+    { text: "Escribe un guion de 60 segundos para un video de TikTok/Reels que enganche en los primeros 3 segundos sobre [Tema].", cat: "Marketing" },
+    { text: "Redacta una descripción de producto persuasiva utilizando la fórmula AIDA (Atención, Interés, Deseo, Acción) para [Producto].", cat: "Marketing" },
+    { text: "Analiza las posibles objeciones de compra de un cliente para [Producto] y dame respuestas guionizadas para rebatirlas.", cat: "Marketing" },
+    { text: "Genera un calendario de contenidos de 30 días para Instagram para una marca de [Nicho], alternando contenido educativo y de venta.", cat: "Marketing" },
+    { text: "Dame 10 ideas de Lead Magnets (recursos gratuitos) irresistibles para captar correos en mi web de [Temática].", cat: "Marketing" },
+    { text: "Crea un slogan memorable, corto y rítmico para una marca de [Industria] que transmita [Valor principal].", cat: "Marketing" },
+    { text: "Escribe 3 posts para LinkedIn que establezcan autoridad (Thought Leadership) en el sector de [Sector].", cat: "Marketing" },
+    { text: "Sugiere 5 estrategias de 'Guerrilla Marketing' de bajo presupuesto para un startup de [Industria].", cat: "Marketing" },
+    { text: "Redacta una secuencia de 3 correos de bienvenida automatizados para nuevos suscriptores de mi newsletter.", cat: "Marketing" },
+    { text: "Escribe la estructura (Wireframe de texto) para una Landing Page de alta conversión para vender un curso de [Tema].", cat: "Marketing" },
+    { text: "Identifica 5 tendencias virales actuales en [Industria] y dime cómo adaptar mi marca a ellas.", cat: "Marketing" },
+    { text: "Escribe un testimonio ficticio pero realista que resalte los beneficios específicos de usar [Producto].", cat: "Marketing" },
+    { text: "Genera una lista de 30 hashtags relevantes (mezcla de nicho y populares) para una publicación sobre [Tema].", cat: "Marketing" },
+    { text: "Propón una campaña de colaboración (Co-branding) entre mi marca y otra. ¿Con qué tipo de marca debería ser y cuál es la idea?", cat: "Marketing" },
+    { text: "Escribe un guion de ventas en frío (Cold Call) para ofrecer servicios de [Servicio] a empresas.", cat: "Marketing" },
+    { text: "Analiza este texto de venta y dime qué gatillos mentales (escasez, urgencia, prueba social) faltan y dónde ponerlos.", cat: "Marketing" },
+    { text: "Crea un plan de lanzamiento de 7 días (Pre-lanzamiento, Lanzamiento, Cierre) para redes sociales.", cat: "Marketing" },
+    { text: "Dame ideas para gamificar la experiencia de usuario en mi tienda online para aumentar la retención.", cat: "Marketing" },
+
+    // --- DEV / PROGRAMACIÓN (25 Prompts) ---
+    { text: "Actúa como Senior Developer. Revisa este código y sugiere optimizaciones para mejorar el rendimiento y la legibilidad: [Código]", cat: "Dev" },
+    { text: "Escribe una función en Python/JavaScript que realice [Tarea] e implemente un manejo robusto de errores.", cat: "Dev" },
+    { text: "Explícame cómo funciona el concepto de [Concepto, ej: Inyección de Dependencias] con un ejemplo simple.", cat: "Dev" },
+    { text: "Crea una consulta SQL compleja para obtener [Datos] haciendo JOINs entre las tablas [Tabla A] y [Tabla B].", cat: "Dev" },
+    { text: "Genera un archivo Dockerfile multi-stage optimizado para una aplicación de [Tecnología].", cat: "Dev" },
+    { text: "Traduce este código de [Lenguaje A] a [Lenguaje B] manteniendo la lógica y las mejores prácticas del destino.", cat: "Dev" },
+    { text: "Genera datos falsos (dummy data) en formato JSON para probar una API de usuarios. Dame 20 registros.", cat: "Dev" },
+    { text: "Explícame la diferencia entre Docker y Kubernetes usando una analogía de barcos y puertos.", cat: "Dev" },
+    { text: "Ayúdame a depurar este error: [Pegar Error Log]. ¿Cuáles son las causas probables y cómo lo soluciono?", cat: "Dev" },
+    { text: "Escribe un componente de React funcional que consuma una API externa y muestre un estado de 'Cargando'.", cat: "Dev" },
+    { text: "Crea un boilerplate básico para una API RESTful usando Node.js/Express o Python/FastAPI.", cat: "Dev" },
+    { text: "Escribe tests unitarios (Jest/PyTest) para cubrir los casos borde de esta función: [Función].", cat: "Dev" },
+    { text: "Documenta este código añadiendo comentarios explicativos formato JSDoc o DocStrings: [Código].", cat: "Dev" },
+    { text: "Dame una lista de verificación (Checklist) de seguridad para una API antes de desplegar a producción (OWASP).", cat: "Dev" },
+    { text: "Crea una expresión regular (Regex) para validar estrictamente un [Formato, ej: Email, Password fuerte].", cat: "Dev" },
+    { text: "Sugiere una arquitectura de carpetas escalable para un proyecto grande en [Framework/Lenguaje].", cat: "Dev" },
+    { text: "Escribe un script en Bash/PowerShell para automatizar el backup de una carpeta a un servidor remoto.", cat: "Dev" },
+    { text: "Explica paso a paso cómo implementar autenticación JWT (JSON Web Tokens) en mi backend.", cat: "Dev" },
+    { text: "Genera un archivo .gitignore estándar y completo para un proyecto de [Lenguaje/IDE].", cat: "Dev" },
+    { text: "Optimiza esta consulta CSS/SASS para reducir la redundancia y mejorar el mantenimiento.", cat: "Dev" },
+    { text: "Cómo puedo refactorizar este código C# para usar LINQ de manera más eficiente?", cat: "Dev" },
+    { text: "Crea un modelo de base de datos relacional (ERD text description) para una app de [Tipo de App].", cat: "Dev" },
+    { text: "Ayúdame a crear una macro de Excel (VBA) para automatizar [Tarea repetitiva].", cat: "Dev" },
+    { text: "Explica cómo configurar un pipeline CI/CD básico en GitHub Actions para este proyecto.", cat: "Dev" },
+    { text: "Convierte este diseño HTML estático en componentes reutilizables (Blade, React, Vue).", cat: "Dev" },
+
+    // --- SEO Y WEB (15 Prompts) ---
+    { text: "Actúa como experto SEO. Realiza un Keyword Research para un nicho de [Nicho]. Dame 20 palabras clave transaccionales.", cat: "SEO" },
+    { text: "Escribe el meta título y la meta descripción para una página sobre [Tema], optimizados para subir el CTR.", cat: "SEO" },
+    { text: "Genera una estructura de encabezados (H1, H2, H3) lógica para un artículo de blog de 2000 palabras sobre [Tema].", cat: "SEO" },
+    { text: "Dame 5 ideas de artículos para el blog que ataquen palabras clave 'Long-Tail' con baja competencia en el sector [Sector].", cat: "SEO" },
+    { text: "Reescribe este párrafo para incluir las siguientes keywords de forma natural y no forzada: [Lista Keywords].", cat: "SEO" },
+    { text: "Analiza la intención de búsqueda (Informativa, Transaccional, Navegacional) de estas 5 keywords: [Lista].", cat: "SEO" },
+    { text: "Crea el código JSON-LD (Schema Markup) para una página de tipo [Producto/Receta/Evento/FAQ].", cat: "SEO" },
+    { text: "Sugiere una estrategia de 'Internal Linking' (enlaces internos) para potenciar mi página principal sobre [Tema].", cat: "SEO" },
+    { text: "Genera textos alternativos (Alt Text) descriptivos y SEO-friendly para imágenes de [Descripción imagen].", cat: "SEO" },
+    { text: "Audita este texto y dime qué le falta para superar al resultado #1 de Google (Skyscraper Technique).", cat: "SEO" },
+    { text: "Escribe un email de 'Outreach' para pedir backlinks a blogs del sector [Sector] de forma educada.", cat: "SEO" },
+    { text: "Dame una lista de directorios locales relevantes para mejorar el SEO Local de mi negocio en [Ciudad].", cat: "SEO" },
+    { text: "Crea una lista de Preguntas Frecuentes (FAQ) con sus respuestas optimizadas para Featured Snippets sobre [Tema].", cat: "SEO" },
+    { text: "Genera una URL amigable (Slug) corta y descriptiva para un artículo titulado: [Título].", cat: "SEO" },
+    { text: "Explícame qué son los Core Web Vitals y cómo optimizar el LCP (Largest Contentful Paint) en mi web.", cat: "SEO" },
+
+    // --- ASISTENTE Y PRODUCTIVIDAD (20 Prompts) ---
+    { text: "Actúa como mi coach de productividad. Ayúdame a organizar mi día sabiendo que tengo estas 5 tareas y solo 4 horas: [Tareas].", cat: "Asistente" },
+    { text: "Redacta un correo profesional y amable para rechazar una invitación a una reunión sin cerrar puertas a futuro.", cat: "Asistente" },
+    { text: "Ayúdame a negociar mi salario. Escribe un guion para la reunión con mi jefe resaltando mis logros: [Logros].", cat: "Asistente" },
+    { text: "Planifica un itinerario de viaje de 3 días a [Ciudad] optimizando el tiempo y priorizando gastronomía local.", cat: "Asistente" },
+    { text: "Resume esta transcripción de reunión en una lista de 'Acciones a tomar' y 'Responsables': [Texto].", cat: "Asistente" },
+    { text: "Crea un menú semanal saludable, económico y rápido de preparar (Max 30 min) con lista de compras.", cat: "Asistente" },
+    { text: "Escribe una carta de presentación (Cover Letter) para un trabajo de [Puesto] destacando mi habilidad en [Habilidad].", cat: "Asistente" },
+    { text: "Dame 5 ideas de regalos originales para [Persona] a quien le gusta [Intereses] por menos de [Presupuesto].", cat: "Asistente" },
+    { text: "Ayúdame a preparar el esquema de una charla motivacional de 5 minutos para mi equipo de trabajo.", cat: "Asistente" },
+    { text: "Simula una conversación difícil con un compañero de trabajo tóxico y dame respuestas asertivas.", cat: "Asistente" },
+    { text: "Genera una lista de reproducción de música (géneros/artistas) ideal para concentrarme en [Tarea].", cat: "Asistente" },
+    { text: "Escribe un mensaje de condolencias respetuoso y cálido para un colega de trabajo.", cat: "Asistente" },
+    { text: "Ayúdame a priorizar estas tareas usando la Matriz de Eisenhower (Urgente vs Importante): [Lista].", cat: "Asistente" },
+    { text: "Crea una rutina de mañana (Morning Routine) realista para empezar el día con energía a las [Hora].", cat: "Asistente" },
+    { text: "Redacta una biografía corta, impactante y profesional para mi perfil de LinkedIn/Twitter.", cat: "Asistente" },
+    { text: "Dame 3 ejercicios de respiración o mindfulness para reducir el estrés antes de una presentación importante.", cat: "Asistente" },
+    { text: "Ayúdame a redactar un objetivo SMART (Específico, Medible, Alcanzable...) para mi proyecto de [Proyecto].", cat: "Asistente" },
+    { text: "Escribe una reseña positiva de 5 estrellas para un restaurante que me encantó, mencionando el servicio.", cat: "Asistente" },
+    { text: "Crea una lista de verificación (Checklist) exhaustiva para mudarme de casa sin olvidar trámites ni objetos.", cat: "Asistente" },
+    { text: "Dame 5 preguntas interesantes para 'romper el hielo' en una reunión de networking profesional.", cat: "Asistente" }
+];
+        // Llenar datos hasta 100 si es necesario repitiendo o agregando más del script anterior...
+        // Para efectos de que funcione ya, el array funciona con los que tenga.
+
+        const grid = document.getElementById('promptGrid');
+        const searchInput = document.getElementById('searchInput');
+        const categoryFilter = document.getElementById('categoryFilter');
+
+        function renderPrompts(filterText = '', filterCat = 'all') {
+            grid.innerHTML = '';
+            
+            const filteredData = promptsData.filter(item => {
+                const matchText = item.text.toLowerCase().includes(filterText.toLowerCase());
+                const matchCat = filterCat === 'all' || item.cat === filterCat;
+                return matchText && matchCat;
+            });
+
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                let tagClass = item.cat.toLowerCase();
+                if(tagClass === 'programación') tagClass = 'dev';
+
+                card.innerHTML = `
+                    <span class="tag ${tagClass}">${item.cat}</span>
+                    <p class="prompt-text">${item.text}</p>
+                    <button class="copy-btn" onclick="copyText(this, '${item.text.replace(/'/g, "\\'")}')">
+                        <span>Copiar</span>
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+
+            if(filteredData.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-light);">No se encontraron prompts con esos criterios.</p>';
+            }
+        }
+
+        function copyText(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalContent = btn.innerHTML;
+                btn.innerHTML = '<span>¡Listo!</span>';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // LOGICA DE COOKIES Y MODAL
+        const cookieBanner = document.getElementById('cookieConsent');
+        const privacyModal = document.getElementById('privacyModal');
+
+        // Cookies
+        if (!localStorage.getItem('cookiesAccepted')) {
+            cookieBanner.style.display = 'flex';
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            cookieBanner.style.display = 'none';
+        }
+
+        // Modal
+        function openModal() { privacyModal.style.display = "block"; }
+        function closeModal() { privacyModal.style.display = "none"; }
+        
+        window.onclick = function(event) {
+            if (event.target == privacyModal) {
+                closeModal();
+            }
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', (e) => renderPrompts(e.target.value, categoryFilter.value));
+        categoryFilter.addEventListener('change', (e) => renderPrompts(searchInput.value, e.target.value));
+
+        // Init
+        renderPrompts();
+    </script>
+</body>
+</html>
